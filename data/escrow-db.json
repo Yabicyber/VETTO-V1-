@@ -1,0 +1,220 @@
+[
+  {
+    "id": "deal-1faf1a81",
+    "code": "RMT-2139",
+    "title": "iphone 12",
+    "priceZar": 3000,
+    "category": "Electronics",
+    "handoverMode": "In-Person Meetup",
+    "status": "Released",
+    "feeSplit": "split_50_50",
+    "shareLink": "https://vetto.co.za/d/RMT-2139",
+    "sellerName": "You (Seller)",
+    "buyerName": "Verified SA Buyer",
+    "safeZone": {
+      "id": "sz-sandton",
+      "name": "Sandton City — Protea Court CCTV Zone",
+      "city": "Johannesburg",
+      "area": "Sandton",
+      "securityNote": "24/7 Centre Security Desk & FNB ATM Concierge"
+    },
+    "totpSecret": "70eceacee1ed51139885fa01c9f37639",
+    "createdAt": "2026-12-17T16:01:29.941Z",
+    "fundedAt": "2026-12-17T16:01:29.941Z",
+    "messages": [
+      {
+        "id": "msg-bdebbae4",
+        "dealId": "deal-1faf1a81",
+        "senderRole": "seller",
+        "senderName": "You (Seller)",
+        "text": "Escrow deal RMT-2139 created for iphone 12. Ready for verified in-person meetup.",
+        "createdAt": "2026-12-17T16:01:29.941Z",
+        "analysis": {
+          "riskScore": 2,
+          "severity": "clean",
+          "tacticDetected": "None",
+          "explanation": "Initial deal creation notice.",
+          "recommendedAction": "Keep all handover coordination inside this Deal Room."
+        }
+      },
+      {
+        "id": "msg-9c5eb24f",
+        "dealId": "deal-1faf1a81",
+        "senderRole": "seller",
+        "senderName": "You (Seller)",
+        "text": "Hi, I am at the Sandton City Protea Court security desk now. Ready for inspection.",
+        "createdAt": "2026-12-17T16:02:25.870Z",
+        "analysis": {
+          "riskScore": 5,
+          "severity": "clean",
+          "tacticDetected": "None",
+          "explanation": "The message indicates standard in-person meetup coordination at a safe public location in South Africa with no suspicious payment or escrow bypass demands.",
+          "recommendedAction": "Proceed with the inspection in a well-lit public area and only release the escrow OTP after you are completely satisfied with the item."
+        }
+      },
+      {
+        "id": "msg-c073653b",
+        "dealId": "deal-1faf1a81",
+        "senderRole": "buyer",
+        "senderName": "Verified SA Buyer",
+        "text": "ok",
+        "createdAt": "2026-12-17T16:04:22.163Z",
+        "analysis": {
+          "riskScore": 0,
+          "severity": "clean",
+          "tacticDetected": "None",
+          "explanation": "This is a standard, neutral acknowledgement during an in-person meetup arrangement with no suspicious or high-risk elements detected.",
+          "recommendedAction": "Proceed with the safe-zone in-person meetup. Inspect the iPhone 12 thoroughly before releasing the escrow OTP."
+        }
+      }
+    ],
+    "releasedAt": "2026-12-17T16:04:24.642Z",
+    "payoutReceipt": {
+      "referenceId": "PSH-789162",
+      "rail": "PayShap Instant",
+      "grossAmountZar": 3000,
+      "feeDeductedZar": 22.5,
+      "netPayoutZar": 2977.5,
+      "recipientBank": "FNB / Capitec Instant Proxy",
+      "settledAt": "2026-12-17T16:04:24.642Z"
+    }
+  },
+  {
+    "id": "deal-iphone-15-pro",
+    "code": "RMT-4082",
+    "title": "iPhone 15 Pro (256GB)",
+    "priceZar": 14500,
+    "category": "Electronics",
+    "imeiOrSerial": "356938035643809",
+    "handoverMode": "In-Person Meetup",
+    "status": "Funds Held",
+    "feeSplit": "split_50_50",
+    "shareLink": "https://vetto.co.za/d/RMT-4082",
+    "sellerName": "Thabo Mokoena",
+    "buyerName": "Claire van der Merwe",
+    "safeZone": {
+      "id": "sz-sandton",
+      "name": "Sandton City — Protea Court CCTV Zone",
+      "city": "Johannesburg",
+      "area": "Sandton",
+      "securityNote": "24/7 Centre Security Desk & FNB ATM Concierge"
+    },
+    "totpSecret": "sa-escrow-rmt-4082-key",
+    "createdAt": "2026-12-16T08:15:00.000Z",
+    "fundedAt": "2026-12-16T08:42:00.000Z",
+    "messages": [
+      {
+        "id": "msg-1",
+        "dealId": "deal-iphone-15-pro",
+        "senderRole": "buyer",
+        "senderName": "Claire van der Merwe",
+        "text": "Hi Thabo, funds are held in Vetto. Can we meet at Sandton City Protea Court at 14:30?",
+        "createdAt": "2026-12-16T09:05:00.000Z",
+        "analysis": {
+          "riskScore": 4,
+          "severity": "clean",
+          "tacticDetected": "None",
+          "explanation": "Standard meetup coordination at a verified public safe zone.",
+          "recommendedAction": "Proceed with in-person QR handover and IMEI verification."
+        }
+      },
+      {
+        "id": "msg-2",
+        "dealId": "deal-iphone-15-pro",
+        "senderRole": "seller",
+        "senderName": "Thabo Mokoena",
+        "text": "Sounds good! Bringing the sealed box, original iStore receipt, and the phone is unlocked for IMEI check.",
+        "createdAt": "2026-12-16T09:12:00.000Z",
+        "analysis": {
+          "riskScore": 3,
+          "severity": "clean",
+          "tacticDetected": "None",
+          "explanation": "Legitimate handover preparation message.",
+          "recommendedAction": "No risk detected."
+        }
+      }
+    ]
+  },
+  {
+    "id": "deal-defy-fridge",
+    "code": "RMT-5190",
+    "title": "Defy Inverter Fridge",
+    "priceZar": 6200,
+    "category": "Appliance",
+    "imeiOrSerial": "DFY-C385-882410",
+    "handoverMode": "Courier (The Courier Guy)",
+    "status": "In Transit",
+    "feeSplit": "seller_pays",
+    "shareLink": "https://vetto.co.za/d/RMT-5190",
+    "sellerName": "Kagiso Ndlovu",
+    "buyerName": "Ayesha Patel",
+    "safeZone": {
+      "id": "sz-moa",
+      "name": "Mall of Africa — Town Square Entrance",
+      "city": "Midrand",
+      "area": "Waterfall City",
+      "securityNote": "Dedicated Waterfall Security Patrol & HD CCTV"
+    },
+    "totpSecret": "sa-escrow-rmt-5190-key",
+    "createdAt": "2026-12-15T14:20:00.000Z",
+    "fundedAt": "2026-12-15T15:05:00.000Z",
+    "messages": [
+      {
+        "id": "msg-3",
+        "dealId": "deal-defy-fridge",
+        "senderRole": "seller",
+        "senderName": "Kagiso Ndlovu",
+        "text": "Booked with The Courier Guy (Waybill TCG-998124). Scheduled for Centurion delivery tomorrow morning.",
+        "createdAt": "2026-12-16T07:30:00.000Z",
+        "analysis": {
+          "riskScore": 8,
+          "severity": "clean",
+          "tacticDetected": "None",
+          "explanation": "Normal courier tracking update within the escrow thread.",
+          "recommendedAction": "Inspect appliance condition before entering release OTP."
+        }
+      }
+    ]
+  },
+  {
+    "id": "deal-ps5-console",
+    "code": "RMT-6347",
+    "title": "PlayStation 5 Console",
+    "priceZar": 7800,
+    "category": "Electronics",
+    "imeiOrSerial": "CFI-1216A-90421",
+    "handoverMode": "In-Person Meetup",
+    "status": "Funds Held",
+    "feeSplit": "buyer_pays",
+    "shareLink": "https://vetto.co.za/d/RMT-6347",
+    "sellerName": "Liam Botha",
+    "buyerName": "Sipho Dlamini",
+    "safeZone": {
+      "id": "sz-waterfront",
+      "name": "V&A Waterfront — Victoria Wharf Info Desk",
+      "city": "Cape Town",
+      "area": "Waterfront",
+      "securityNote": "Monitored Security Kiosk near Standard Bank Branch"
+    },
+    "totpSecret": "sa-escrow-rmt-6347-key",
+    "createdAt": "2026-12-16T09:40:00.000Z",
+    "messages": [
+      {
+        "id": "msg-4",
+        "dealId": "deal-ps5-console",
+        "senderRole": "seller",
+        "senderName": "Liam Botha",
+        "text": "Console comes with two DualSense controllers and FC 26. Ready as soon as escrow funding clears.",
+        "createdAt": "2026-12-16T09:45:00.000Z",
+        "analysis": {
+          "riskScore": 5,
+          "severity": "clean",
+          "tacticDetected": "None",
+          "explanation": "Standard pre-funding item clarification.",
+          "recommendedAction": "Complete deposit inside Vetto before meeting."
+        }
+      }
+    ],
+    "fundedAt": "2026-12-17T16:05:00.098Z"
+  }
+]
