@@ -10,6 +10,7 @@ import {
   Truck,
 } from 'lucide-react';
 import { SA_SAFE_ZONES } from '../data/seedDeals';
+import { escrowClient } from '../services/escrowClient';
 import type { Deal, DealCategory, FeeSplit, HandoverMode } from '../types/escrow';
 import {
   calculateFeeBreakdown,
@@ -76,23 +77,15 @@ export function CreateDealView({ onDealCreated, onOpenDealRoom }: CreateDealView
 
     setSubmitting(true);
     try {
-      const res = await fetch('/api/deals', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          title: title.trim(),
-          priceZar: Number(priceInput),
-          category,
-          imeiOrSerial: imeiOrSerial.trim() || undefined,
-          handoverMode,
-          feeSplit,
-          safeZoneId,
-        }),
+      const data = await escrowClient.createDeal({
+        title: title.trim(),
+        priceZar: Number(priceInput),
+        category,
+        imeiOrSerial: imeiOrSerial.trim() || undefined,
+        handoverMode,
+        feeSplit,
+        safeZoneId,
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Failed to create escrow deal.');
-      }
       setCreatedDeal(data.deal);
       onDealCreated(data.deal);
     } catch (err) {

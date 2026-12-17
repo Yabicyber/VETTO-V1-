@@ -15,6 +15,7 @@ import {
   Timer,
 } from 'lucide-react';
 import { SA_SAFE_ZONES } from '../data/seedDeals';
+import { escrowClient } from '../services/escrowClient';
 import type { Deal, ScamAnalysis, UserRoleView } from '../types/escrow';
 import {
   calculateFeeBreakdown,
@@ -57,9 +58,7 @@ export function DealRoomView({
 
   const fetchActiveOtp = useCallback(async (dealId: string) => {
     try {
-      const res = await fetch(`/api/deals/${encodeURIComponent(dealId)}/otp`);
-      if (!res.ok) return;
-      const data = await res.json();
+      const data = await escrowClient.fetchOtp(dealId);
       setOtpCode(data.code);
       setSecondsLeft(data.secondsRemaining);
       const svg = await QRCode.toString(data.qrPayload, {
@@ -132,11 +131,7 @@ export function DealRoomView({
     setActionLoading(true);
     setActionError(null);
     try {
-      const res = await fetch(`/api/deals/${encodeURIComponent(activeDeal.id)}/fund`, {
-        method: 'POST',
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Could not fund deal.');
+      const data = await escrowClient.fundDeal(activeDeal.id);
       onDealUpdated(data.deal);
       fetchActiveOtp(activeDeal.id);
     } catch (err) {
@@ -152,13 +147,7 @@ export function DealRoomView({
     setActionLoading(true);
     setActionError(null);
     try {
-      const res = await fetch(`/api/deals/${encodeURIComponent(activeDeal.id)}/release`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ otp: buyerOtpInput.trim() }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'OTP validation failed.');
+      const data = await escrowClient.releaseDeal(activeDeal.id, buyerOtpInput.trim());
       onDealUpdated(data.deal);
       setBuyerOtpInput('');
     } catch (err) {
@@ -173,15 +162,10 @@ export function DealRoomView({
     setActionLoading(true);
     setActionError(null);
     try {
-      const res = await fetch(`/api/deals/${encodeURIComponent(activeDeal.id)}/freeze`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          reason: 'Dispute opened during handover inspection — escrow payout frozen.',
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Could not freeze deal.');
+      const data = await escrowClient.freezeDeal(
+        activeDeal.id,
+        'Dispute opened during handover inspection — escrow payout frozen.'
+      );
       onDealUpdated(data.deal);
     } catch (err) {
       setActionError(err instanceof Error ? err.message : 'Freeze failed.');
@@ -195,11 +179,7 @@ export function DealRoomView({
     setActionLoading(true);
     setActionError(null);
     try {
-      const res = await fetch(`/api/deals/${encodeURIComponent(activeDeal.id)}/unfreeze`, {
-        method: 'POST',
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Could not unfreeze deal.');
+      const data = await escrowClient.unfreezeDeal(activeDeal.id);
       onDealUpdated(data.deal);
       fetchActiveOtp(activeDeal.id);
     } catch (err) {
@@ -212,13 +192,8 @@ export function DealRoomView({
   async function handleSafeZoneChange(safeZoneId: string) {
     if (!activeDeal) return;
     try {
-      const res = await fetch(`/api/deals/${encodeURIComponent(activeDeal.id)}/safezone`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ safeZoneId }),
-      });
-      const data = await res.json();
-      if (res.ok && data.deal) {
+      const data = await escrowClient.updateSafeZone(activeDeal.id, safeZoneId);
+      if (data.deal) {
         onDealUpdated(data.deal);
       }
     } catch {
@@ -237,18 +212,11 @@ export function DealRoomView({
     setCautionAlert(null);
 
     try {
-      const res = await fetch(`/api/deals/${encodeURIComponent(activeDeal.id)}/chat`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          text: outgoingText,
-          senderRole: roleView,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Scam Shield failed to analyze message.');
-      }
+      const data = await escrowClient.sendChatMessage(
+        activeDeal.id,
+        outgoingText,
+        roleView
+      );
 
       if (data.blocked) {
         setBlockedScamAlert({ text: outgoingText, analysis: data.analysis });

@@ -4,23 +4,28 @@ import {
   CheckCircle2,
   Clock,
   Lock,
+  RotateCcw,
   Search,
   ShieldAlert,
   ShieldCheck,
   Truck,
 } from 'lucide-react';
+import type { RuntimeMode } from '../services/escrowClient';
 import type { Deal, DealStatus, ProtectedFundsSummary } from '../types/escrow';
 import { formatZAR } from '../utils/escrowLogic';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface DashboardViewProps {
   deals: Deal[];
   summary: ProtectedFundsSummary;
   loading: boolean;
   error: string | null;
+  runtimeMode?: RuntimeMode;
   onSelectDeal: (dealId: string) => void;
   onCreateDeal: () => void;
   onOpenScanner: () => void;
   onRetry: () => void;
+  onResetDemo?: () => void;
 }
 
 const STATUS_FILTERS: Array<'All' | DealStatus> = [
@@ -77,10 +82,12 @@ export function DashboardView({
   summary,
   loading,
   error,
+  runtimeMode = 'server',
   onSelectDeal,
   onCreateDeal,
   onOpenScanner,
   onRetry,
+  onResetDemo,
 }: DashboardViewProps) {
   const [statusFilter, setStatusFilter] = useState<'All' | DealStatus>('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -149,6 +156,7 @@ export function DashboardView({
               <ShieldCheck className="w-4 h-4 text-[#0F8A5F]" aria-hidden="true" />
               Scan PoP / IMEI
             </button>
+            <PWAInstallButton variant="hero" />
           </div>
         </div>
       </section>
@@ -165,22 +173,36 @@ export function DashboardView({
             </p>
           </div>
 
-          <div className="relative w-full sm:w-72">
-            <label htmlFor="deal-search" className="sr-only">
-              Search deals
-            </label>
-            <Search
-              className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-              aria-hidden="true"
-            />
-            <input
-              id="deal-search"
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search item, code, or courier..."
-              className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl bg-[#F6F8FA] border border-slate-200 text-sm text-[#0B1F3A] placeholder:text-slate-400 focus:outline-none focus:border-[#0F8A5F] focus:bg-white transition-colors"
-            />
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
+            {runtimeMode === 'demo' && onResetDemo && (
+              <button
+                type="button"
+                data-testid="reset-demo-button"
+                onClick={onResetDemo}
+                className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F6F8FA] border border-slate-200 hover:border-[#0B1F3A] text-xs sm:text-sm font-semibold text-[#0B1F3A] whitespace-nowrap inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+              >
+                <RotateCcw className="w-3.5 h-3.5 text-[#0F8A5F]" aria-hidden="true" />
+                Reset Demo
+              </button>
+            )}
+
+            <div className="relative w-full sm:w-72">
+              <label htmlFor="deal-search" className="sr-only">
+                Search deals
+              </label>
+              <Search
+                className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                id="deal-search"
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search item, code, or courier..."
+                className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl bg-[#F6F8FA] border border-slate-200 text-sm text-[#0B1F3A] placeholder:text-slate-400 focus:outline-none focus:border-[#0F8A5F] focus:bg-white transition-colors"
+              />
+            </div>
           </div>
         </div>
 

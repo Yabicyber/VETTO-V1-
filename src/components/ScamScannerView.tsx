@@ -9,6 +9,7 @@ import {
   Upload,
   X,
 } from 'lucide-react';
+import { escrowClient } from '../services/escrowClient';
 import type { ScannerAnalysisResult } from '../types/escrow';
 import { validateImeiLuhn } from '../utils/escrowLogic';
 
@@ -217,22 +218,15 @@ export function ScamScannerView() {
     setError(null);
 
     try {
-      const res = await fetch('/api/scanner/analyze', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          mimeType,
-          dataBase64,
-          expectedAmountZar: expectedAmountZar.trim() || undefined,
-          expectedBank: expectedBank !== 'Auto-Detect' ? expectedBank : undefined,
-          manualImei: manualImei.trim() || undefined,
-        }),
+      const data = await escrowClient.analyzeDocument({
+        mimeType,
+        dataBase64,
+        fileName: fileName || undefined,
+        expectedAmountZar: expectedAmountZar.trim() || undefined,
+        expectedBank: expectedBank !== 'Auto-Detect' ? expectedBank : undefined,
+        manualImei: manualImei.trim() || undefined,
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Forensic scan failed.');
-      }
-      setResult(data as ScannerAnalysisResult);
+      setResult(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to analyze document.');
     } finally {
